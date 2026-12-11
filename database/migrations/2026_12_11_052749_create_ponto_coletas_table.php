@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('nome');
             $table->string('bairro');
-            $table->string('tipo_residuo'); // Ex: Eletrônicos, Plástico, Óleo
+            $table->string('tipo_residuo'); 
             $table->boolean('ativo')->default(true);
             $table->timestamps();
         });
