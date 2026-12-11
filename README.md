@@ -36,34 +36,24 @@ php artisan serve
 
 Acesse no navegador: **http://127.0.0.1:8000**
 
----
 
-## Checklist de Entregas da Avaliação
-
-* [ ] Criar repositório a partir deste template e montar quadro Kanban no **GitHub Projects**.
-* [ ] Preencher a seção **Documentação da Evolução** abaixo (Requisitos, Regra de Negócio e DER).
-* [ ] Criar Model, Migration e Controller para `Descarte` com relacionamento `1:N` (`PontoColeta` -> `Descarte`).
-* [ ] Implementar cadastro de descartes com validação (`peso_kg > 0`), bloqueio para pontos inativos e soma total arrecadada na listagem.
-
----
-
-## Documentação da Evolução *(Preencher durante exame)*
+## Documentação da Evolução
 
 ### 1. Requisitos Funcionais (RF)
 
-* **RF01:** *(Descreva aqui o primeiro requisito funcional)*
-* **RF02:** *(Descreva aqui o segundo requisito funcional)*
+RF01: O sistema deve permitir que o cidadão registre um descarte, informando o ponto de coleta, o seu nome e o peso em kg
+RF02: O sistema deve mostrar na listagem o total de resíduos arrecadados (kg) em cada ponto de coleta.
 
 ### 2. Regra de Negócio (RN)
 
-* **RN01:** *(Descreva aqui a regra de negócio implementada)*
+RN01: Não pode registrar descarte em um ponto de coleta que está inativo.
 
 ### 3. Diagrama Entidade-Relacionamento (DER)
 
-*(Atualize o diagrama abaixo incluindo a entidade `DESCARTE` e seu relacionamento com `PONTO_COLETA`)*
+Um ponto de coleta pode ter vários descartes, e cada descarte pertence a um ponto de coleta (1:N).
 
-```mermaid
-erDiagram
+mermaid
+merDiagrama
     PONTO_COLETA {
         int id PK
         string nome
@@ -72,4 +62,15 @@ erDiagram
         boolean ativo
     }
 
-```
+    DESCARTE {
+        int id PK
+        int ponto_coleta_id FK
+        string cidadao_nome
+        decimal peso_kg
+        datetime created_at
+        datetime updated_at
+    }
+
+    PONTO_COLETA ||--o DESCARTE : possui
+
+
