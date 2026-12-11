@@ -57,6 +57,7 @@
               <th>Bairro</th>
               <th>Resíduo</th>
               <th>Status</th>
+              <th>Total Arrecadado (kg)</th>
                 </tr>
             </thead>
             <tbody>
@@ -66,6 +67,7 @@
               <td>{{ $ponto->bairro }}</td>
               <td>{{ $ponto->tipo_residuo }}</td>
               <td>{{ $ponto->ativo ? 'Ativo' : 'Inativo' }}</td>
+              <td>{{ $ponto->descartes_sum_peso_kg ?? 0 }} kg</td>
                 </tr>
                 @endforeach
             </tbody>
