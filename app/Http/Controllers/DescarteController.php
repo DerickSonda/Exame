@@ -11,6 +11,15 @@ class DescarteController extends Controller
     public function store(Request $request, PontoColeta $ponto)
     {
 
+        $request->validate([
+            'cidadao_nome' => 'required',
+            'peso_kg' => 'required|numeric|gt:0',
+        ],[
+            'cidadao_nome.required' => 'Coloque o nome',
+            'peso_kg.required' => 'Coloque o peso',
+            'peso_kg.numeric' => 'O peso tem que ser numero',
+            'peso_kg.gt' => 'O peso tem que ser maior que 0',
+        ]);
 
         //salva o descarte no banco
         $descarte = new Descarte();
