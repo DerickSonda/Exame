@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>EcoPonto - Gestão de Coleta</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body bgcolor="#e0ffe0">
     <div>
